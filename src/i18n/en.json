@@ -1,0 +1,35 @@
+{
+  "navbar": {
+    "home": "Home",
+    "about": "About Us",
+    "lawyers": "Lawyers",
+    "articles": "Legal Articles",
+    "services": "Services",
+    "contact": "Contact",
+    "login": "Login",
+    "register": "Register"
+  },
+  "hero": {
+    "title": "Find the Right Lawyer for You",
+    "subtitle": "Get expert legal help anytime, anywhere",
+    "button": "Get Started"
+  },
+  "featuredLawyers": {
+    "title": "Featured Lawyers",
+    "description": "Meet our top-rated lawyers available to assist you"
+  },
+  "legalArticles": {
+    "title": "Legal Articles",
+    "description": "Read expert legal advice and stay informed"
+  },
+  "services": {
+    "title": "Our Services",
+    "consultation": "Legal Consultation",
+    "documentation": "Document Preparation",
+    "advice": "Case Advice"
+  },
+  "footer": {
+    "rights": "All rights reserved"
+  }
+  
+}

@@ -1,0 +1,94 @@
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Serif:wght@400;600;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html,
+body,
+#root {
+  font-family: "Noto Sans", "Noto Sans Devanagari", system-ui, sans-serif;
+  background: #FAFAF7;
+  color: #1a1a1a;
+}
+
+@layer components {
+  .gov-tricolor-strip {
+    @apply h-1.5 w-full;
+    background: linear-gradient(
+      180deg,
+      #FF9933 0%,
+      #FF9933 33.3%,
+      #ffffff 33.3%,
+      #ffffff 66.6%,
+      #138808 66.6%,
+      #138808 100%
+    );
+  }
+
+  .gov-section-title {
+    @apply font-serif text-3xl md:text-4xl font-bold text-gov-navy relative pb-3 mb-6;
+  }
+  .gov-section-title::after {
+    content: "";
+    @apply absolute bottom-0 left-0 h-1 w-16 bg-gov-saffron rounded;
+  }
+  .gov-section-title.center::after {
+    @apply left-1/2 -translate-x-1/2;
+  }
+
+  .gov-card {
+    @apply bg-white border border-gov-border rounded-md shadow-gov-card transition;
+  }
+  .gov-card:hover {
+    @apply shadow-gov-card-hover;
+  }
+
+  .gov-btn-primary {
+    @apply inline-flex items-center justify-center gap-2 bg-gov-navy text-white px-5 py-2.5 rounded font-medium hover:bg-gov-navy-dark transition shadow-sm;
+  }
+  .gov-btn-saffron {
+    @apply inline-flex items-center justify-center gap-2 bg-gov-saffron text-gov-navy px-5 py-2.5 rounded font-semibold hover:bg-gov-saffron-dark hover:text-white transition shadow-sm;
+  }
+  .gov-btn-outline {
+    @apply inline-flex items-center justify-center gap-2 border-2 border-gov-navy text-gov-navy px-5 py-2 rounded font-medium hover:bg-gov-navy hover:text-white transition;
+  }
+  .gov-btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 text-gov-navy px-3 py-1.5 rounded hover:bg-gov-navy/10 transition;
+  }
+
+  .gov-input {
+    @apply w-full bg-white border border-gov-border rounded px-3 py-2 text-gov-text focus:outline-none focus:ring-2 focus:ring-gov-navy focus:border-gov-navy transition;
+  }
+
+  .gov-label {
+    @apply block text-sm font-semibold text-gov-navy mb-1;
+  }
+
+  .gov-link {
+    @apply text-gov-navy underline-offset-2 hover:underline hover:text-gov-saffron transition;
+  }
+
+  .gov-badge {
+    @apply inline-block px-2 py-0.5 text-xs font-semibold rounded border;
+  }
+
+  .gov-status-OPEN     { @apply bg-amber-50 text-amber-700 border-amber-300; }
+  .gov-status-ACCEPTED { @apply bg-blue-50 text-blue-700 border-blue-300; }
+  .gov-status-ASSIGNED { @apply bg-green-50 text-green-700 border-green-300; }
+  .gov-status-REJECTED { @apply bg-red-50 text-red-700 border-red-300; }
+  .gov-status-APPLIED  { @apply bg-amber-50 text-amber-700 border-amber-300; }
+  .gov-status-SELECTED { @apply bg-green-50 text-green-700 border-green-300; }
+  .gov-status-PENDING  { @apply bg-amber-50 text-amber-700 border-amber-300; }
+  .gov-status-APPROVED { @apply bg-green-50 text-green-700 border-green-300; }
+}
+
+/* Custom scrollbar for ticker */
+.gov-ticker {
+  display: flex;
+  animation: gov-marquee 40s linear infinite;
+}
+@keyframes gov-marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
